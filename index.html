@@ -141,36 +141,33 @@
   .reveal{opacity:0;transform:translateY(16px);transition:opacity .6s ease, transform .6s ease;}
   .reveal.in{opacity:1;transform:translateY(0);}
 
-  /* ---- Content creation section ---- */
-  .cc-block{padding:56px 0;border-top:1px solid var(--line);}
-  .cc-block:first-of-type{border-top:none;padding-top:0;}
-  .cc-eyebrow{font-size:12.5px;color:var(--amber-bright);font-weight:500;margin-bottom:10px;}
-  .cc-block h3{font-size:23px;font-weight:600;color:var(--paper);margin-bottom:12px;}
-  .cc-block > p,.cc-feature p{color:var(--muted);font-size:15px;max-width:62ch;}
-  .cc-feature{display:grid;grid-template-columns:1.1fr 0.9fr;gap:48px;align-items:center;}
-  @media (max-width:800px){.cc-feature{grid-template-columns:1fr;}}
-  .cc-vid{width:min(340px,100%);aspect-ratio:9/16;border-radius:14px;overflow:hidden;background:#000;border:1px solid var(--line);justify-self:center;}
-  .cc-vid video{width:100%;height:100%;object-fit:cover;display:block;}
-  .cc-posters{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:32px;}
-  @media (max-width:900px){.cc-posters{grid-template-columns:repeat(2,1fr);}}
-  .cc-post img{width:100%;border-radius:var(--radius);border:1px solid var(--line);cursor:zoom-in;}
-  .cc-tag{display:inline-block;font-size:12px;font-weight:600;color:var(--amber-bright);margin-top:12px;}
-  .cc-post h4,.cc-vcard h4{font-family:'Fraunces',serif;font-size:16px;font-weight:600;color:var(--paper);margin:4px 0 4px;}
-  .cc-post p,.cc-vcard p{font-size:13.5px;color:var(--muted);}
-  .cc-vids{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:32px;}
-  @media (max-width:800px){.cc-vids{grid-template-columns:1fr;}}
-  .cc-vcard .cc-vid{width:100%;}
-  .cc-vcard h4{margin-top:14px;}
-  .cc-mason{display:grid;grid-auto-flow:dense;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:28px;align-items:start;}
-  @media (max-width:800px){.cc-mason{grid-template-columns:repeat(2,1fr);}}
-  .cc-mason figure{margin:0;}
-  .cc-mason .wide{grid-column:span 2;}
-  .cc-mason img{width:100%;display:block;border-radius:var(--radius);border:1px solid var(--line);cursor:zoom-in;}
-  .cc-mason figcaption{font-size:12.5px;color:var(--muted-dim);margin-top:6px;}
-  dialog#cc-zoom{border:0;padding:0;background:transparent;max-width:min(92vw,640px);}
-  dialog#cc-zoom img{width:100%;border-radius:var(--radius);display:block;}
-  dialog#cc-zoom::backdrop{background:rgba(0,0,0,.85);}
-  #cc-close{position:absolute;top:8px;right:8px;min-width:44px;min-height:44px;border-radius:999px;border:0;background:#f0ece4;color:#161513;font:500 14px 'Inter',sans-serif;cursor:pointer;}
+  /* ---- Creative showcase ---- */
+  .cr-head-right{display:flex;align-items:center;gap:10px;}
+  .cr-arrow{width:42px;height:42px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--paper);font-size:18px;cursor:pointer;transition:border-color .15s,color .15s;}
+  .cr-arrow:hover{border-color:var(--amber-bright);color:var(--amber-bright);}
+  .cr-scroller{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 18px;scrollbar-width:thin;scrollbar-color:var(--muted-dim) transparent;-webkit-overflow-scrolling:touch;}
+  .cr-reel{flex:0 0 min(250px,72vw);scroll-snap-align:start;}
+  .cr-vid{aspect-ratio:9/16;border-radius:14px;overflow:hidden;background:#000;border:1px solid var(--line);}
+  .cr-vid video{width:100%;height:100%;object-fit:cover;display:block;}
+  .cr-tag{display:block;font-size:12px;font-weight:600;color:var(--amber-bright);margin-top:12px;}
+  .cr-reel h3,.cr-item h4{font-family:'Fraunces',serif;font-size:16px;font-weight:600;color:var(--paper);margin:4px 0;}
+  .cr-reel p,.cr-item p{font-size:13.5px;color:var(--muted);}
+  .cr-sub{margin-top:72px;}
+  .cr-tabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px;}
+  .cr-tab{font:500 13.5px 'Inter',sans-serif;padding:10px 18px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--muted);cursor:pointer;transition:all .15s;}
+  .cr-tab:hover{color:var(--paper);border-color:var(--muted-dim);}
+  .cr-tab[aria-selected="true"]{background:var(--amber);border-color:var(--amber);color:#1a1512;}
+  .cr-note{color:var(--muted);font-size:14.5px;max-width:70ch;margin-bottom:26px;min-height:1.5em;}
+  .cr-grid{column-count:4;column-gap:16px;}
+  @media (max-width:1000px){.cr-grid{column-count:3;}}
+  @media (max-width:640px){.cr-grid{column-count:2;column-gap:12px;}}
+  .cr-item{break-inside:avoid;margin:0 0 18px;}
+  .cr-item img{width:100%;border-radius:var(--radius);border:1px solid var(--line);cursor:zoom-in;transition:border-color .15s;}
+  .cr-item img:hover{border-color:var(--amber);}
+  dialog#cr-zoom{border:0;padding:0;background:transparent;max-width:min(92vw,680px);max-height:92vh;overflow:visible;}
+  dialog#cr-zoom img{width:100%;max-height:86vh;object-fit:contain;border-radius:var(--radius);display:block;}
+  dialog#cr-zoom::backdrop{background:rgba(0,0,0,.88);}
+  #cr-close{position:absolute;top:-6px;right:-6px;min-width:44px;min-height:44px;border-radius:999px;border:0;background:#f0ece4;color:#161513;font:500 13px 'Inter',sans-serif;cursor:pointer;}
 </style>
 </head>
 <body>
@@ -179,9 +176,9 @@
   <div class="wrap">
     <a href="#top" class="brand">Shaheen Sha</a>
     <ul class="navlinks">
+      <li><a href="#creative">Creative</a></li>
       <li><a href="#about">About</a></li>
       <li><a href="#work">Work</a></li>
-      <li><a href="#content">Content</a></li>
       <li><a href="#certifications">Certifications</a></li>
       <li><a href="#skills">Skills</a></li>
       <li><a href="#contact">Contact</a></li>
@@ -197,7 +194,8 @@
       <h1>Shaheen Sha<span class="role-line">Digital &amp; Performance Marketer — SEO &amp; Paid Media</span></h1>
       <p class="lead">Five years running retail stores taught me how customers actually buy. Now I apply that end-to-end: <strong style="color:var(--paper);">SEO</strong>, <strong style="color:var(--paper);">Google Shopping</strong>, <strong style="color:var(--paper);">Meta Ads</strong>, and the tracking that ties it together — built and proven on my own e-commerce store.</p>
       <div class="hero-cta">
-        <a href="#work" class="btn btn-primary">See the work</a>
+        <a href="#creative" class="btn btn-primary">Watch my reels</a>
+        <a href="#work" class="btn btn-ghost">See projects</a>
         <a href="#contact" class="btn btn-ghost">Get in touch</a>
       </div>
     </div>
@@ -207,6 +205,36 @@
     </div>
   </div>
 </header>
+
+<section class="section" id="creative">
+  <div class="wrap">
+    <div class="section-head reveal" id="reels">
+      <div>
+        <div class="kicker">Creative work</div>
+        <h2>Reels &amp; videos</h2>
+      </div>
+      <div class="cr-head-right">
+        <p>Short-form videos I edited and produced. Swipe or use the arrows.</p>
+        <button class="cr-arrow" id="cr-prev" aria-label="Previous videos">&#8592;</button>
+        <button class="cr-arrow" id="cr-next" aria-label="Next videos">&#8594;</button>
+      </div>
+    </div>
+    <div class="cr-scroller" id="cr-reels" aria-label="Reels and videos"></div>
+
+    <div class="cr-sub">
+      <div class="section-head reveal" style="margin-bottom:28px;">
+        <div>
+          <div class="kicker">Posters &amp; visuals</div>
+          <h2>Design work</h2>
+        </div>
+        <p>Concept posters, AI-generated product visuals and real campaign creatives. Tap any image to enlarge.</p>
+      </div>
+      <div class="cr-tabs" id="cr-tabs" role="tablist" aria-label="Design categories"></div>
+      <p class="cr-note" id="cr-note"></p>
+      <div class="cr-grid" id="cr-grid"></div>
+    </div>
+  </div>
+</section>
 
 <section class="section" id="about">
   <div class="wrap">
@@ -380,60 +408,6 @@
   </div>
 </section>
 
-<section class="section" id="content">
-  <div class="wrap">
-    <div class="section-head reveal">
-      <div>
-        <div class="kicker">Creative work</div>
-        <h2>Content creation</h2>
-      </div>
-      <p>Posters, Reels and campaign visuals I designed, shot and edited myself.</p>
-    </div>
-
-    <div class="cc-block reveal">
-      <div class="cc-feature">
-        <div>
-          <div class="cc-eyebrow">Featured project · concept work, not commissioned</div>
-          <h3>Volkanoo LED Screens: "Make your brand impossible to miss."</h3>
-          <p>A full-funnel social campaign for a UAE LED screen supplier: a 20-second cinematic Reel and four posters. I studied the brand's website, found the gap (strong products, little proof online, rental hard to find) and built content to move B2B buyers from noticing to messaging on WhatsApp. Posters designed in Canva Pro; the Reel edited from stock footage with beat-synced cuts, colour grading, motion-graphic titles and sound design. Sample visuals are labelled.</p>
-        </div>
-        <div class="cc-vid"><video src="content/reel.mp4" poster="content/reel-cover.jpg" controls playsinline preload="none"></video></div>
-      </div>
-      <div class="cc-posters">
-        <div class="cc-post"><img src="content/sun.jpg" alt="Poster: Built for the UAE sun." data-full="content/sun.jpg" loading="lazy"><span class="cc-tag">Awareness</span><h4>Built for the UAE sun.</h4><p>Answers the top outdoor objection: will it be visible in daylight?</p></div>
-        <div class="cc-post"><img src="content/industry.jpg" alt="Poster: One screen. Every industry." data-full="content/industry.jpg" loading="lazy"><span class="cc-tag">Awareness</span><h4>One screen. Every industry.</h4><p>Six buyer types in one scannable grid.</p></div>
-        <div class="cc-post"><img src="content/case.jpg" alt="Poster: Case study template" data-full="content/case.jpg" loading="lazy"><span class="cc-tag">Trust</span><h4>Case study template</h4><p>Challenge, solution, delivered: proof that closes B2B deals.</p></div>
-        <div class="cc-post"><img src="content/rental.jpg" alt="Poster: Event next week? Rent the screen." data-full="content/rental.jpg" loading="lazy"><span class="cc-tag">Conversion</span><h4>Event next week? Rent the screen.</h4><p>Urgent offer with one WhatsApp call to action.</p></div>
-      </div>
-    </div>
-
-    <div class="cc-block reveal">
-      <div class="cc-eyebrow">Video concepts · made for Cariva, a Dubai pre-owned car dealer · not official ads</div>
-      <h3>Cariva: three videos, three formats, one funnel.</h3>
-      <p>Three vertical videos for Reels, TikTok and Shorts, each showing a different content skill. Together they cover the funnel: the story ad brings new people in, the checklist builds trust, and the new-arrival reel drives showroom visits.</p>
-      <div class="cc-vids">
-        <div class="cc-vcard"><div class="cc-vid"><video src="content/cariva-dad.mp4" poster="content/cariva-dad.jpg" controls playsinline preload="none"></video></div><span class="cc-tag">Awareness · AI story ad · 33s</span><h4>Dad’s Surprise</h4><p>A father finds a 7-seater on Cariva and surprises his family. Made fully with AI: Claude, Google Gemini scenes and Google Flow (Veo 3.1) video.</p></div>
-        <div class="cc-vcard"><div class="cc-vid"><video src="content/cariva-checklist.mp4" poster="content/cariva-checklist.jpg" controls playsinline preload="none"></video></div><span class="cc-tag">Trust · 3D motion graphic · 40s</span><h4>Smart Buyer’s Checklist</h4><p>Turns a buyer’s worry into trust: a checklist synced to voice-over, with Dubai landmarks. Script, research and animation made with Claude AI.</p></div>
-        <div class="cc-vcard"><div class="cc-vid"><video src="content/cariva-rx9.mp4" poster="content/cariva-rx9.jpg" controls playsinline preload="none"></video></div><span class="cc-tag">Conversion · real footage · 56s</span><h4>MG RX9: New Arrival</h4><p>Shot on iPhone 15 with a gimbal and edited in CapCut: exterior, interior, buying process and documents. A family member’s car stands in for Cariva stock.</p></div>
-      </div>
-    </div>
-
-    <div class="cc-block reveal">
-      <div class="cc-eyebrow">8knot Clothing · oversized streetwear · <a href="https://8knotclothing.store" target="_blank" style="color:inherit;">8knotclothing.store</a></div>
-      <h3>AI product visuals: a full brand shoot without a photoshoot.</h3>
-      <p>Every image here was AI-generated from my own prompts, with concept, art direction and layout by me. I kept the same models, colours and lighting across the collection, then used the images for the website, banners, product pages and Meta ads.</p>
-      <div class="cc-mason"><figure class="wide"><img src="content/k-hero.jpg" alt="Website hero section" data-full="content/k-hero.jpg" loading="lazy"><figcaption>Website hero section</figcaption></figure><figure class="wide"><img src="content/k-banner1.jpg" alt="Feature banner: 100% cotton, 250 GSM" data-full="content/k-banner1.jpg" loading="lazy"><figcaption>Feature banner: 100% cotton, 250 GSM</figcaption></figure><figure class="wide"><img src="content/k-banner2.jpg" alt="Collection banner" data-full="content/k-banner2.jpg" loading="lazy"><figcaption>Collection banner</figcaption></figure><figure><img src="content/k-life1.jpg" alt="Lifestyle: Live the Route" data-full="content/k-life1.jpg" loading="lazy"><figcaption>Lifestyle: Live the Route</figcaption></figure><figure><img src="content/k-life2.jpg" alt="Lifestyle: market street" data-full="content/k-life2.jpg" loading="lazy"><figcaption>Lifestyle: market street</figcaption></figure><figure><img src="content/k-life3.jpg" alt="Lifestyle: graffiti wall" data-full="content/k-life3.jpg" loading="lazy"><figcaption>Lifestyle: graffiti wall</figcaption></figure><figure><img src="content/k-life4.jpg" alt="Lifestyle: urban wall" data-full="content/k-life4.jpg" loading="lazy"><figcaption>Lifestyle: urban wall</figcaption></figure><figure><img src="content/k-studio1.jpg" alt="Studio: grey acid wash" data-full="content/k-studio1.jpg" loading="lazy"><figcaption>Studio: grey acid wash</figcaption></figure><figure><img src="content/k-studio2.jpg" alt="Studio: rim light" data-full="content/k-studio2.jpg" loading="lazy"><figcaption>Studio: rim light</figcaption></figure><figure><img src="content/k-studio3.jpg" alt="Studio: lavender" data-full="content/k-studio3.jpg" loading="lazy"><figcaption>Studio: lavender</figcaption></figure><figure><img src="content/k-detail1.jpg" alt="Detail: liquid print" data-full="content/k-detail1.jpg" loading="lazy"><figcaption>Detail: liquid print</figcaption></figure><figure><img src="content/k-detail2.jpg" alt="Detail: print on fabric" data-full="content/k-detail2.jpg" loading="lazy"><figcaption>Detail: print on fabric</figcaption></figure></div>
-    </div>
-
-    <div class="cc-block reveal">
-      <div class="cc-eyebrow">MP Clothing · Madurai · 2020–2026 · all designed in Canva</div>
-      <h3>Campaign creatives for a wholesale clothing brand.</h3>
-      <p>Festive sale banners, college expo campaigns, social posts and brand labels I designed as Marketing Manager and later Senior Marketing &amp; Digital Marketing Manager, used on Facebook, WhatsApp, Meta ads and in-store.</p>
-      <div class="cc-mason"><figure class="wide"><img src="content/m-ramzan.jpg" alt="Ramzan special sale banner" data-full="content/m-ramzan.jpg" loading="lazy"><figcaption>Ramzan special sale banner</figcaption></figure><figure class="wide"><img src="content/m-expo-banner.jpg" alt="Expo sale campaign banner" data-full="content/m-expo-banner.jpg" loading="lazy"><figcaption>Expo sale campaign banner</figcaption></figure><figure><img src="content/m-expo.jpg" alt="College expo promotion poster" data-full="content/m-expo.jpg" loading="lazy"><figcaption>College expo promotion poster</figcaption></figure><figure><img src="content/m-tee.jpg" alt="Plain tee product post" data-full="content/m-tee.jpg" loading="lazy"><figcaption>Plain tee product post</figcaption></figure><figure><img src="content/m-soon.jpg" alt="Coming soon collection teaser" data-full="content/m-soon.jpg" loading="lazy"><figcaption>Coming soon collection teaser</figcaption></figure><figure><img src="content/m-tag1.jpg" alt="Brand hang tag" data-full="content/m-tag1.jpg" loading="lazy"><figcaption>Brand hang tag</figcaption></figure><figure class="wide"><img src="content/m-cover.jpg" alt="Facebook page cover" data-full="content/m-cover.jpg" loading="lazy"><figcaption>Facebook page cover</figcaption></figure><figure><img src="content/m-label.jpg" alt="Neck label design" data-full="content/m-label.jpg" loading="lazy"><figcaption>Neck label design</figcaption></figure><figure><img src="content/m-logo.jpg" alt="Logo variation" data-full="content/m-logo.jpg" loading="lazy"><figcaption>Logo variation</figcaption></figure></div>
-    </div>
-  </div>
-</section>
-
 <section class="section" id="certifications">
   <div class="wrap">
     <div class="section-head reveal">
@@ -596,7 +570,7 @@
   </div>
 </footer>
 
-<dialog id="cc-zoom"><button id="cc-close" aria-label="Close">Close</button><img id="cc-img" alt=""></dialog>
+<dialog id="cr-zoom"><button id="cr-close" aria-label="Close">Close</button><img id="cr-img" alt=""></dialog>
 
 <script>
   const els = document.querySelectorAll('.reveal');
@@ -604,10 +578,76 @@
     entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
   }, {threshold:0.15});
   els.forEach(el=>io.observe(el));
-  const ccd=document.getElementById('cc-zoom'),cci=document.getElementById('cc-img');
-  document.querySelectorAll('.cc-post img,.cc-mason img').forEach(i=>i.addEventListener('click',()=>{cci.src=i.dataset.full;cci.alt=i.alt;try{ccd.showModal();}catch(e){}}));
-  document.getElementById('cc-close').addEventListener('click',()=>ccd.close());
-  ccd.addEventListener('click',e=>{if(e.target===ccd)ccd.close();});
+
+  /* ================= CREATIVE SHOWCASE =================
+     To add new work later: copy one line inside REELS or GALLERY below,
+     upload the file to the "content" folder on GitHub, and change the names.
+     ===================================================== */
+  const REELS=[
+    {src:'content/reel.mp4', poster:'content/reel-cover.jpg', tag:'Concept reel · Volkanoo LED Screens · 20s', title:'They walk right past you.', desc:'Cinematic Reel edited from stock footage with beat-synced cuts, colour grading, motion-graphic titles and sound design. Concept work, not commissioned.'},
+    {src:'content/cariva-dad.mp4', poster:'content/cariva-dad.jpg', tag:'Awareness · AI story ad · 33s', title:'Dad\u2019s Surprise', desc:'A father finds a 7-seater on Cariva and surprises his family. Made fully with AI: Claude, Google Gemini scenes and Google Flow (Veo 3.1) video. Concept, not an official ad.'},
+    {src:'content/cariva-checklist.mp4', poster:'content/cariva-checklist.jpg', tag:'Trust · 3D motion graphic · 40s', title:'Smart Buyer\u2019s Checklist', desc:'Turns a buyer\u2019s worry into trust: a checklist synced to voice-over, with Dubai landmarks. Script, research and animation made with Claude AI. Concept, not an official ad.'},
+    {src:'content/cariva-rx9.mp4', poster:'content/cariva-rx9.jpg', tag:'Conversion · real footage · 56s', title:'MG RX9: New Arrival', desc:'Shot on iPhone 15 with a gimbal and edited in CapCut: exterior, interior, buying process and documents. A family member\u2019s car stands in for Cariva stock.'}
+  ];
+
+  const GALLERY={
+    concept:{label:'Concept posters', note:'Volkanoo LED Screens: a four-poster campaign (awareness, trust, conversion) designed in Canva Pro. Concept work, not commissioned. Sample visuals are labelled.', items:[
+      {src:'content/sun.jpg', title:'Built for the UAE sun.', tag:'Awareness', desc:'Answers the top outdoor objection: will it be visible in daylight?'},
+      {src:'content/industry.jpg', title:'One screen. Every industry.', tag:'Awareness', desc:'Six buyer types in one scannable grid.'},
+      {src:'content/case.jpg', title:'Case study template', tag:'Trust', desc:'Challenge, solution, delivered: proof that closes B2B deals.'},
+      {src:'content/rental.jpg', title:'Event next week? Rent the screen.', tag:'Conversion', desc:'Urgent offer with one WhatsApp call to action.'}
+    ]},
+    ai:{label:'AI-generated visuals', note:'8knot Clothing: every image was AI-generated from my own prompts, with concept, art direction and layout by me. Same models, colours and lighting across the collection, used on the website, banners, product pages and Meta ads.', items:[
+      {src:'content/k-hero.jpg', title:'Website hero section', tag:'8knot Clothing'},
+      {src:'content/k-banner1.jpg', title:'Feature banner: 100% cotton, 250 GSM', tag:'8knot Clothing'},
+      {src:'content/k-banner2.jpg', title:'Collection banner', tag:'8knot Clothing'},
+      {src:'content/k-life1.jpg', title:'Lifestyle: Live the Route', tag:'8knot Clothing'},
+      {src:'content/k-life2.jpg', title:'Lifestyle: market street', tag:'8knot Clothing'},
+      {src:'content/k-life3.jpg', title:'Lifestyle: graffiti wall', tag:'8knot Clothing'},
+      {src:'content/k-life4.jpg', title:'Lifestyle: urban wall', tag:'8knot Clothing'},
+      {src:'content/k-studio1.jpg', title:'Studio: grey acid wash', tag:'8knot Clothing'},
+      {src:'content/k-studio2.jpg', title:'Studio: rim light', tag:'8knot Clothing'},
+      {src:'content/k-studio3.jpg', title:'Studio: lavender', tag:'8knot Clothing'},
+      {src:'content/k-detail1.jpg', title:'Detail: liquid print', tag:'8knot Clothing'},
+      {src:'content/k-detail2.jpg', title:'Detail: print on fabric', tag:'8knot Clothing'}
+    ]},
+    campaign:{label:'Campaign designs', note:'MP Clothing, Madurai (2020\u20132026): festive sale banners, college expo campaigns, social posts and brand labels I designed in Canva, used on Facebook, WhatsApp, Meta ads and in-store.', items:[
+      {src:'content/m-ramzan.jpg', title:'Ramzan special sale banner', tag:'MP Clothing'},
+      {src:'content/m-expo-banner.jpg', title:'Expo sale campaign banner', tag:'MP Clothing'},
+      {src:'content/m-expo.jpg', title:'College expo promotion poster', tag:'MP Clothing'},
+      {src:'content/m-tee.jpg', title:'Plain tee product post', tag:'MP Clothing'},
+      {src:'content/m-soon.jpg', title:'Coming soon collection teaser', tag:'MP Clothing'},
+      {src:'content/m-tag1.jpg', title:'Brand hang tag', tag:'MP Clothing'},
+      {src:'content/m-cover.jpg', title:'Facebook page cover', tag:'MP Clothing'},
+      {src:'content/m-label.jpg', title:'Neck label design', tag:'MP Clothing'},
+      {src:'content/m-logo.jpg', title:'Logo variation', tag:'MP Clothing'}
+    ]}
+  };
+
+  const esc=t=>String(t==null?'':t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const reelBox=document.getElementById('cr-reels');
+  reelBox.innerHTML=REELS.map(r=>'<article class="cr-reel"><div class="cr-vid"><video src="'+esc(r.src)+'" poster="'+esc(r.poster)+'" controls playsinline preload="none"></video></div><span class="cr-tag">'+esc(r.tag)+'</span><h3>'+esc(r.title)+'</h3><p>'+esc(r.desc)+'</p></article>').join('');
+  reelBox.addEventListener('play',e=>{reelBox.querySelectorAll('video').forEach(v=>{if(v!==e.target)v.pause();});},true);
+  const step=()=>{const c=reelBox.querySelector('.cr-reel');return c?c.getBoundingClientRect().width+20:260;};
+  document.getElementById('cr-prev').addEventListener('click',()=>reelBox.scrollBy({left:-step()*2,behavior:'smooth'}));
+  document.getElementById('cr-next').addEventListener('click',()=>reelBox.scrollBy({left:step()*2,behavior:'smooth'}));
+
+  const tabsBox=document.getElementById('cr-tabs'),noteBox=document.getElementById('cr-note'),gridBox=document.getElementById('cr-grid');
+  const keys=Object.keys(GALLERY);
+  tabsBox.innerHTML=keys.map(k=>'<button class="cr-tab" role="tab" data-k="'+k+'" aria-selected="false">'+esc(GALLERY[k].label)+' ('+GALLERY[k].items.length+')</button>').join('');
+  function showTab(k){
+    tabsBox.querySelectorAll('.cr-tab').forEach(b=>b.setAttribute('aria-selected',b.dataset.k===k?'true':'false'));
+    const g=GALLERY[k];
+    noteBox.textContent=g.note||'';
+    gridBox.innerHTML=g.items.map(i=>'<figure class="cr-item"><img src="'+esc(i.src)+'" alt="'+esc(i.title)+'" data-full="'+esc(i.src)+'" loading="lazy">'+(i.tag?'<span class="cr-tag">'+esc(i.tag)+'</span>':'')+'<h4>'+esc(i.title)+'</h4>'+(i.desc?'<p>'+esc(i.desc)+'</p>':'')+'</figure>').join('');
+  }
+  tabsBox.addEventListener('click',e=>{const b=e.target.closest('.cr-tab');if(b)showTab(b.dataset.k);});
+  showTab(keys[0]);
+
+  const crd=document.getElementById('cr-zoom'),cri=document.getElementById('cr-img');
+  gridBox.addEventListener('click',e=>{const i=e.target.closest('img');if(!i)return;cri.src=i.dataset.full;cri.alt=i.alt;try{crd.showModal();}catch(err){}});
+  document.getElementById('cr-close').addEventListener('click',()=>crd.close());
+  crd.addEventListener('click',e=>{if(e.target===crd)crd.close();});
 </script>
 
 </body>
