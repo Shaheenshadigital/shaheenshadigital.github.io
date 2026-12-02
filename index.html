@@ -670,9 +670,9 @@
     gridBox.classList.remove('slide-in');void gridBox.offsetWidth;gridBox.classList.add('slide-in');
     gridBox.innerHTML=g.items.map(i=>'<figure class="cr-item"><img src="'+esc(i.src)+'" alt="'+esc(i.title)+'" data-full="'+esc(i.src)+'" loading="lazy">'+(i.tag?'<span class="cr-tag">'+esc(i.tag)+'</span>':'')+'<h4>'+esc(i.title)+'</h4>'+(i.desc?'<p>'+esc(i.desc)+'</p>':'')+'</figure>').join('');
   }
-  /* Auto-slide: switches to the next tab every 6 seconds while the section is on screen.
-     Pauses while the mouse is over the gallery; clicking a tab restarts the timer. */
-  const SLIDE_MS=6000;
+  /* Auto-slide: loops through all tabs every 3.5 seconds while the section is on screen.
+     Clicking a tab jumps to it; enlarging a poster pauses the loop. */
+  const SLIDE_MS=3500;
   document.documentElement.style.setProperty('--cr-time',SLIDE_MS+'ms');
   let cur=0,timer=null,onScreen=false,hover=false;
   const autoOK=!window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -682,8 +682,6 @@
   function restart(){clearTimeout(timer);bar();if(autoOK&&onScreen&&!hover&&!crd.open)timer=setTimeout(()=>go(cur+1),SLIDE_MS);}
   tabsBox.addEventListener('click',e=>{const b=e.target.closest('.cr-tab');if(b)go(keys.indexOf(b.dataset.k));});
   const area=document.querySelector('.cr-sub');
-  area.addEventListener('mouseenter',()=>{hover=true;restart();});
-  area.addEventListener('mouseleave',()=>{hover=false;restart();});
   new IntersectionObserver(en=>{onScreen=en[0].isIntersecting;restart();},{threshold:0.3}).observe(area);
   showTab(keys[0]);
 
