@@ -161,6 +161,12 @@
   @media (max-width:1000px){.cr-grid{column-count:3;}}
   @media (max-width:640px){.cr-grid{column-count:2;column-gap:12px;}}
   .cr-item{break-inside:avoid;margin:0 0 18px;}
+  .cr-grid.slide-in{animation:crSlide .55s ease;}
+  @keyframes crSlide{from{opacity:0;transform:translateX(40px);}to{opacity:1;transform:translateX(0);}}
+  .cr-tab{position:relative;overflow:hidden;}
+  .cr-tab .cr-bar{position:absolute;left:0;bottom:0;height:3px;width:0;background:#1a1512;opacity:.35;}
+  .cr-tab[aria-selected="true"] .cr-bar.run{animation:crBar var(--cr-time) linear forwards;}
+  @keyframes crBar{from{width:0;}to{width:100%;}}
   .cr-item img{width:100%;border-radius:var(--radius);border:1px solid var(--line);cursor:zoom-in;transition:border-color .15s;}
   .cr-item img:hover{border-color:var(--amber);}
   dialog#cr-zoom{border:0;padding:0;background:transparent;max-width:min(92vw,680px);max-height:92vh;overflow:visible;}
@@ -656,19 +662,34 @@
 
   const tabsBox=document.getElementById('cr-tabs'),noteBox=document.getElementById('cr-note'),gridBox=document.getElementById('cr-grid');
   const keys=Object.keys(GALLERY);
-  tabsBox.innerHTML=keys.map(k=>'<button class="cr-tab" role="tab" data-k="'+k+'" aria-selected="false">'+esc(GALLERY[k].label)+' ('+GALLERY[k].items.length+')</button>').join('');
+  tabsBox.innerHTML=keys.map(k=>'<button class="cr-tab" role="tab" data-k="'+k+'" aria-selected="false">'+esc(GALLERY[k].label)+' ('+GALLERY[k].items.length+')<span class="cr-bar"></span></button>').join('');
   function showTab(k){
     tabsBox.querySelectorAll('.cr-tab').forEach(b=>b.setAttribute('aria-selected',b.dataset.k===k?'true':'false'));
     const g=GALLERY[k];
     noteBox.textContent=g.note||'';
+    gridBox.classList.remove('slide-in');void gridBox.offsetWidth;gridBox.classList.add('slide-in');
     gridBox.innerHTML=g.items.map(i=>'<figure class="cr-item"><img src="'+esc(i.src)+'" alt="'+esc(i.title)+'" data-full="'+esc(i.src)+'" loading="lazy">'+(i.tag?'<span class="cr-tag">'+esc(i.tag)+'</span>':'')+'<h4>'+esc(i.title)+'</h4>'+(i.desc?'<p>'+esc(i.desc)+'</p>':'')+'</figure>').join('');
   }
-  tabsBox.addEventListener('click',e=>{const b=e.target.closest('.cr-tab');if(b)showTab(b.dataset.k);});
+  /* Auto-slide: switches to the next tab every 6 seconds while the section is on screen.
+     Pauses while the mouse is over the gallery; clicking a tab restarts the timer. */
+  const SLIDE_MS=6000;
+  document.documentElement.style.setProperty('--cr-time',SLIDE_MS+'ms');
+  let cur=0,timer=null,onScreen=false,hover=false;
+  const autoOK=!window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function bar(){tabsBox.querySelectorAll('.cr-bar').forEach(x=>x.classList.remove('run'));
+    if(!autoOK||!onScreen||hover)return;const b=tabsBox.querySelector('[aria-selected="true"] .cr-bar');if(b){void b.offsetWidth;b.classList.add('run');}}
+  function go(i){cur=(i+keys.length)%keys.length;showTab(keys[cur]);restart();}
+  function restart(){clearTimeout(timer);bar();if(autoOK&&onScreen&&!hover&&!crd.open)timer=setTimeout(()=>go(cur+1),SLIDE_MS);}
+  tabsBox.addEventListener('click',e=>{const b=e.target.closest('.cr-tab');if(b)go(keys.indexOf(b.dataset.k));});
+  const area=document.querySelector('.cr-sub');
+  area.addEventListener('mouseenter',()=>{hover=true;restart();});
+  area.addEventListener('mouseleave',()=>{hover=false;restart();});
+  new IntersectionObserver(en=>{onScreen=en[0].isIntersecting;restart();},{threshold:0.3}).observe(area);
   showTab(keys[0]);
 
   const crd=document.getElementById('cr-zoom'),cri=document.getElementById('cr-img');
   gridBox.addEventListener('click',e=>{const i=e.target.closest('img');if(!i)return;cri.src=i.dataset.full;cri.alt=i.alt;try{crd.showModal();}catch(err){}});
-  document.getElementById('cr-close').addEventListener('click',()=>crd.close());
+  document.getElementById('cr-close').addEventListener('click',()=>{crd.close();restart();});
   crd.addEventListener('click',e=>{if(e.target===crd)crd.close();});
 </script>
 
