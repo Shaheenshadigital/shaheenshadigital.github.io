@@ -145,8 +145,9 @@
   .cr-head-right{display:flex;align-items:center;gap:10px;}
   .cr-arrow{width:42px;height:42px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--paper);font-size:18px;cursor:pointer;transition:border-color .15s,color .15s;}
   .cr-arrow:hover{border-color:var(--amber-bright);color:var(--amber-bright);}
-  .cr-scroller{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 18px;scrollbar-width:thin;scrollbar-color:var(--muted-dim) transparent;-webkit-overflow-scrolling:touch;}
-  .cr-reel{flex:0 0 min(250px,72vw);scroll-snap-align:start;}
+  .cr-scroller{display:grid;grid-template-columns:repeat(4,1fr);gap:28px 20px;}
+  @media (max-width:900px){.cr-scroller{grid-template-columns:repeat(2,1fr);gap:24px 14px;}}
+  .cr-reel{min-width:0;}
   .cr-vid{aspect-ratio:9/16;border-radius:14px;overflow:hidden;background:#000;border:1px solid var(--line);}
   .cr-vid video{width:100%;height:100%;object-fit:cover;display:block;}
   .cr-tag{display:block;font-size:12px;font-weight:600;color:var(--amber-bright);margin-top:12px;}
@@ -214,9 +215,7 @@
         <h2>Reels &amp; videos</h2>
       </div>
       <div class="cr-head-right">
-        <p>Short-form videos I edited and produced. Swipe or use the arrows.</p>
-        <button class="cr-arrow" id="cr-prev" aria-label="Previous videos">&#8592;</button>
-        <button class="cr-arrow" id="cr-next" aria-label="Next videos">&#8594;</button>
+        <p>Short-form videos I edited and produced. They play silently as you scroll; tap the speaker for sound.</p>
       </div>
     </div>
     <div class="cr-scroller" id="cr-reels" aria-label="Reels and videos"></div>
@@ -585,12 +584,12 @@
      ===================================================== */
   /* Order = best work first. Move a line up or down to change the order. */
   const REELS=[
+    {src:'cariva-dad.mp4', poster:'cariva-dad.jpg', tag:'Awareness · AI story ad · 33s', title:'Dad\u2019s Surprise', desc:'A father finds a 7-seater on Cariva and surprises his family. Made fully with AI: Claude, Google Gemini scenes and Google Flow (Veo 3.1) video. Concept, not an official ad.'},
+    {src:'cariva-checklist.mp4', poster:'cariva-checklist.jpg', tag:'Trust · 3D motion graphic · 40s', title:'Smart Buyer\u2019s Checklist', desc:'Turns a buyer\u2019s worry into trust: a checklist synced to voice-over, with Dubai landmarks. Script, research and animation made with Claude AI. Concept, not an official ad.'},
+    {src:'cariva-rx9.mp4', poster:'cariva-rx9.jpg', tag:'Conversion · real footage · 56s', title:'MG RX9: New Arrival', desc:'Shot on iPhone 15 with a gimbal and edited in CapCut: exterior, interior, buying process and documents. A family member\u2019s car stands in for Cariva stock.'},
     {src:'afg-doorstep.mp4', poster:'afg-doorstep.jpg', tag:'Concept reel · AFG Shipping · 35s', title:'Auction to Doorstep', desc:'Story-led Reel following one car from a live US auction bid through inspection and ocean freight to the key handover, with a USA-to-UAE progress tracker on screen. Concept work, not commissioned.'},
     {src:'afg-why.mp4', poster:'afg-why.jpg', tag:'Concept reel · AFG Shipping · 29s', title:'Why Choose AFG', desc:'Opens on real buyer doubts (is the car real, hidden fees, will it arrive?) and answers them with an animated four-step trust check, ending on a free-quote call to action. Concept work, not commissioned.'},
-    {src:'reel.mp4', poster:'reel-cover.jpg', tag:'Concept reel · Volkanoo LED Screens · 20s', title:'They walk right past you.', desc:'Cinematic Reel edited from stock footage with beat-synced cuts, colour grading, motion-graphic titles and sound design. Concept work, not commissioned.'},
-    {src:'cariva-dad.mp4', poster:'cariva-dad.jpg', tag:'Awareness · AI story ad · 33s', title:'Dad\u2019s Surprise', desc:'A father finds a 7-seater on Cariva and surprises his family. Made fully with AI: Claude, Google Gemini scenes and Google Flow (Veo 3.1) video. Concept, not an official ad.'},
-    {src:'cariva-rx9.mp4', poster:'cariva-rx9.jpg', tag:'Conversion · real footage · 56s', title:'MG RX9: New Arrival', desc:'Shot on iPhone 15 with a gimbal and edited in CapCut: exterior, interior, buying process and documents. A family member\u2019s car stands in for Cariva stock.'},
-    {src:'cariva-checklist.mp4', poster:'cariva-checklist.jpg', tag:'Trust · 3D motion graphic · 40s', title:'Smart Buyer\u2019s Checklist', desc:'Turns a buyer\u2019s worry into trust: a checklist synced to voice-over, with Dubai landmarks. Script, research and animation made with Claude AI. Concept, not an official ad.'}
+    {src:'reel.mp4', poster:'reel-cover.jpg', tag:'Concept reel · Volkanoo LED Screens · 20s', title:'They walk right past you.', desc:'Cinematic Reel edited from stock footage with beat-synced cuts, colour grading, motion-graphic titles and sound design. Concept work, not commissioned.'}
   ];
 
   const GALLERY={
@@ -648,9 +647,6 @@
     vids.forEach(v=>vo.observe(v));
   }
   vids.forEach(v=>v.addEventListener('volumechange',()=>{if(!v.muted)vids.forEach(o=>{if(o!==v)o.muted=true;});}));
-  const step=()=>{const c=reelBox.querySelector('.cr-reel');return c?c.getBoundingClientRect().width+20:260;};
-  document.getElementById('cr-prev').addEventListener('click',()=>reelBox.scrollBy({left:-step()*2,behavior:'smooth'}));
-  document.getElementById('cr-next').addEventListener('click',()=>reelBox.scrollBy({left:step()*2,behavior:'smooth'}));
 
   const tabsBox=document.getElementById('cr-tabs'),noteBox=document.getElementById('cr-note'),gridBox=document.getElementById('cr-grid');
   const keys=Object.keys(GALLERY);
