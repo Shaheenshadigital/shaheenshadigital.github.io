@@ -588,8 +588,8 @@
     {src:'AFG_Reel_04_Auction_to_Doorstep_Story_by_Shaheen_Sha.mp4', poster:'afg-doorstep.jpg', tag:'Concept reel · AFG Shipping · 35s', title:'Auction to Doorstep', desc:'Story-led Reel following one car from a live US auction bid through inspection and ocean freight to the key handover, with a USA-to-UAE progress tracker on screen. Concept work, not commissioned.'},
     {src:'AFG_Reel_05_Why_Choose_AFG_Story_by_Shaheen_Sha.mp4', poster:'afg-why.jpg', tag:'Concept reel · AFG Shipping · 29s', title:'Why Choose AFG', desc:'Opens on real buyer doubts (is the car real, hidden fees, will it arrive?) and answers them with an animated four-step trust check, ending on a free-quote call to action. Concept work, not commissioned.'},
     {src:'reel.mp4', poster:'reel-cover.jpg', tag:'Concept reel · Volkanoo LED Screens · 20s', title:'They walk right past you.', desc:'Cinematic Reel edited from stock footage with beat-synced cuts, colour grading, motion-graphic titles and sound design. Concept work, not commissioned.'},
-    {src:'Shaheen_Reel_1.mp4', poster:'Shaheen_Reel_1.jpg', tag:'Education reel · Trading Monks · 38s', title:'Insane Trend Strategy', desc:'Scripted, shot and edited by me: a talking-head trading explainer with kinetic captions, chart overlays, sound effects and social-style motion graphics.'},
-    {src:'Shaheen_Reel_2.mp4', poster:'Shaheen_Reel_2.jpg', tag:'Education reel · Trading Monks · 43s', title:'Candlesticks Explained', desc:'Breaks down buy and sell candles for beginners: talking head cut with animated labels, candlestick graphics and annotated chart examples.'}
+    {src:'Shaheen Reel 1.mp4', poster:'', tag:'Education reel · Trading Monks · 38s', title:'Insane Trend Strategy', desc:'Scripted, shot and edited by me: a talking-head trading explainer with kinetic captions, chart overlays, sound effects and social-style motion graphics.'},
+    {src:'Shaheen Reel 2.mp4', poster:'', tag:'Education reel · Trading Monks · 43s', title:'Candlesticks Explained', desc:'Breaks down buy and sell candles for beginners: talking head cut with animated labels, candlestick graphics and annotated chart examples.'}
   ];
 
   const GALLERY={
@@ -600,8 +600,8 @@
       {src:'cariva-poster4.jpg', title:'Carousel 3: own it today', tag:'Conversion', desc:'Closes with VAT-inclusive pricing and a WhatsApp test-drive call to action.'}
     ]},
     afg:{label:'AFG Shipping', note:'AFG Shipping: two Instagram posts for a Sharjah car-shipping company that buys cars at US auctions and ships them to the UAE. Designed to pair with the two AFG Reels above. Concept work, not commissioned.', items:[
-      {src:'afg-poster1.jpg', alt2:'AFG_Shipping_car_shipping_Instagram_post_1.png', title:'From US auction to your door', tag:'Awareness', desc:'USA-to-Sharjah route with four trust points: licensed bidders, live VIN tracking, inspections, door-to-door.'},
-      {src:'afg-poster2.jpg', alt2:'AFG_Shipping_Instagram_post_2_1.png', title:'Your car. Our promise.', tag:'Trust', desc:'The full service in one frame: auction buying, ocean shipping, customs clearance and door delivery.'}
+      {src:'afg poster 1.jpg', title:'From US auction to your door', tag:'Awareness', desc:'USA-to-Sharjah route with four trust points: licensed bidders, live VIN tracking, inspections, door-to-door.'},
+      {src:'AFG poster 2.jpg', title:'Your car. Our promise.', tag:'Trust', desc:'The full service in one frame: auction buying, ocean shipping, customs clearance and door delivery.'}
     ]},
     concept:{label:'Concept posters', note:'Volkanoo LED Screens: a four-poster campaign (awareness, trust, conversion) designed in Canva Pro. Concept work, not commissioned. Sample visuals are labelled.', items:[
       {src:'sun.jpg', title:'Built for the UAE sun.', tag:'Awareness', desc:'Answers the top outdoor objection: will it be visible in daylight?'},
@@ -638,7 +638,7 @@
 
   const esc=t=>String(t==null?'':t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   const reelBox=document.getElementById('cr-reels');
-  reelBox.innerHTML=REELS.map(r=>'<article class="cr-reel"><div class="cr-vid"><video src="'+esc(r.src)+'" poster="'+esc(r.poster)+'" controls muted loop playsinline preload="metadata"></video></div><span class="cr-tag">'+esc(r.tag)+'</span><h3>'+esc(r.title)+'</h3><p>'+esc(r.desc)+'</p></article>').join('');
+  reelBox.innerHTML=REELS.map(r=>'<article class="cr-reel"><div class="cr-vid"><video src="'+esc(r.src)+'" '+(r.poster?'poster="'+esc(r.poster)+'" ':'')+'controls muted loop playsinline preload="metadata"></video></div><span class="cr-tag">'+esc(r.tag)+'</span><h3>'+esc(r.title)+'</h3><p>'+esc(r.desc)+'</p></article>').join('');
   /* Autoplay: reels play silently while on screen and pause when scrolled away.
      If a visitor turns the sound on for one reel, the others are muted. */
   const vids=[...reelBox.querySelectorAll('video')];
@@ -661,10 +661,8 @@
     tabsBox.querySelectorAll('.cr-tab').forEach(b=>b.setAttribute('aria-selected',b.dataset.k===k?'true':'false'));
     const g=GALLERY[k];
     noteBox.textContent=g.note||'';
-    gridBox.innerHTML=g.items.map(i=>'<figure class="cr-item"><img src="'+esc(i.src)+'" alt="'+esc(i.title)+'" data-full="'+esc(i.src)+'"'+(i.alt2?' data-alt2="'+esc(i.alt2)+'"':'')+' loading="lazy">'+(i.tag?'<span class="cr-tag">'+esc(i.tag)+'</span>':'')+'<h4>'+esc(i.title)+'</h4>'+(i.desc?'<p>'+esc(i.desc)+'</p>':'')+'</figure>').join('');
+    gridBox.innerHTML=g.items.map(i=>'<figure class="cr-item"><img src="'+esc(i.src)+'" alt="'+esc(i.title)+'" data-full="'+esc(i.src)+'" loading="lazy">'+(i.tag?'<span class="cr-tag">'+esc(i.tag)+'</span>':'')+'<h4>'+esc(i.title)+'</h4>'+(i.desc?'<p>'+esc(i.desc)+'</p>':'')+'</figure>').join('');
   }
-  /* If an image name is not found, try its second name (e.g. the original upload name). */
-  gridBox.addEventListener('error',e=>{const im=e.target;if(im.tagName==='IMG'&&im.dataset.alt2&&!im.dataset.tried){im.dataset.tried='1';im.src=im.dataset.alt2;im.dataset.full=im.dataset.alt2;}},true);
   tabsBox.addEventListener('click',e=>{const b=e.target.closest('.cr-tab');if(b)showTab(b.dataset.k);});
   showTab(keys[0]);
 
